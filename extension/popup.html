@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screenshot Mockup</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            width: 280px;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #fafafa;
+            color: #000;
+        }
+
+        .container {
+            padding: 16px;
+        }
+
+        h1 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        p {
+            font-size: 0.75rem;
+            color: #666;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .button {
+            width: 100%;
+            background: #000;
+            color: white;
+            border: none;
+            padding: 10px 16px;
+            border-radius: 6px;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .button:hover {
+            background: #333;
+        }
+
+        .button:active {
+            transform: scale(0.98);
+        }
+
+        .button svg {
+            width: 16px;
+            height: 16px;
+        }
+
+        .button.secondary {
+            background: #f3f4f6;
+            color: #000;
+            border: 1px solid #e0e0e0;
+        }
+
+        .button.secondary:hover {
+            background: #e5e7eb;
+        }
+
+        .divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 12px 0;
+        }
+
+        .shortcut {
+            font-size: 0.6875rem;
+            color: #999;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .shortcut kbd {
+            background: #f3f4f6;
+            border: 1px solid #e0e0e0;
+            border-radius: 3px;
+            padding: 2px 6px;
+            font-family: monospace;
+            font-size: 0.6875rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Screenshot Mockup</h1>
+        <p>Capture and create beautiful mockups</p>
+
+        <button class="button" id="captureVisible">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="2" width="20" height="20" rx="2"></rect>
+                <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                <path d="M21 15l-5-5L5 21"></path>
+            </svg>
+            Capture Visible Area
+        </button>
+
+        <button class="button secondary" id="openGenerator">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 2v6h-6M3 12a9 9 0 0 1 15-6.7L21 8M3 22v-6h6m12-2a9 9 0 0 1-15 6.7L3 16"></path>
+            </svg>
+            Open Generator
+        </button>
+
+        <div class="divider"></div>
+
+        <div class="shortcut">
+            Keyboard shortcut: <kbd>⌘</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+</html>

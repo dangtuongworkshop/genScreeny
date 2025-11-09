@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Extension Icons</title>
+</head>
+<body>
+    <h2>Extension Icon Generator</h2>
+    <p>Click the buttons below to generate and download icons:</p>
+
+    <button onclick="createIcon(16)">Download 16x16</button>
+    <button onclick="createIcon(32)">Download 32x32</button>
+    <button onclick="createIcon(48)">Download 48x48</button>
+    <button onclick="createIcon(128)">Download 128x128</button>
+
+    <script>
+        function createIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // Background
+            ctx.fillStyle = '#000000';
+            roundRect(ctx, 0, 0, size, size, size * 0.2);
+            ctx.fill();
+
+            // Screenshot frame (white rectangle)
+            const padding = size * 0.2;
+            const frameSize = size * 0.6;
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+            roundRect(ctx, padding, padding, frameSize, frameSize, size * 0.06);
+            ctx.fill();
+
+            // Viewfinder corners
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = Math.max(2, size / 32);
+            ctx.lineCap = 'round';
+
+            const cornerSize = size * 0.15;
+            const cornerPadding = size * 0.35;
+
+            // Top-left corner
+            ctx.beginPath();
+            ctx.moveTo(cornerPadding, cornerPadding + cornerSize);
+            ctx.lineTo(cornerPadding, cornerPadding);
+            ctx.lineTo(cornerPadding + cornerSize, cornerPadding);
+            ctx.stroke();
+
+            // Top-right corner
+            ctx.beginPath();
+            ctx.moveTo(size - cornerPadding - cornerSize, cornerPadding);
+            ctx.lineTo(size - cornerPadding, cornerPadding);
+            ctx.lineTo(size - cornerPadding, cornerPadding + cornerSize);
+            ctx.stroke();
+
+            // Bottom-left corner
+            ctx.beginPath();
+            ctx.moveTo(cornerPadding, size - cornerPadding - cornerSize);
+            ctx.lineTo(cornerPadding, size - cornerPadding);
+            ctx.lineTo(cornerPadding + cornerSize, size - cornerPadding);
+            ctx.stroke();
+
+            // Bottom-right corner
+            ctx.beginPath();
+            ctx.moveTo(size - cornerPadding, size - cornerPadding - cornerSize);
+            ctx.lineTo(size - cornerPadding, size - cornerPadding);
+            ctx.lineTo(size - cornerPadding - cornerSize, size - cornerPadding);
+            ctx.stroke();
+
+            // Center dot (camera)
+            ctx.fillStyle = '#ffffff';
+            ctx.beginPath();
+            ctx.arc(size / 2, size / 2, size * 0.08, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Download
+            canvas.toBlob(blob => {
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `icon${size}.png`;
+                a.click();
+                URL.revokeObjectURL(url);
+            });
+        }
+
+        function roundRect(ctx, x, y, width, height, radius) {
+            ctx.beginPath();
+            ctx.moveTo(x + radius, y);
+            ctx.lineTo(x + width - radius, y);
+            ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+            ctx.lineTo(x + width, y + height - radius);
+            ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+            ctx.lineTo(x + radius, y + height);
+            ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+            ctx.lineTo(x, y + radius);
+            ctx.quadraticCurveTo(x, y, x + radius, y);
+            ctx.closePath();
+        }
+    </script>
+</body>
+</html>

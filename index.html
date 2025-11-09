@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Screenshot Mockup Generator</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Screenshot Mockup Generator</h1>
+            <p class="subtitle">Create beautiful mockups in seconds. Drag and drop your image, customize, and download.</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Left Panel - Canvas Preview -->
+            <div class="preview-panel">
+                <div class="canvas-wrapper" id="canvasWrapper">
+                    <canvas id="mockupCanvas"></canvas>
+                </div>
+
+                <!-- Upload Area (shown when no image) -->
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+                        </svg>
+                        <h3>Drop your image here or</h3>
+                        <button class="browse-btn" id="browseBtn">Browse Files</button>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                        <p class="upload-note">Your images are processed locally. Nothing is uploaded.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel - Controls -->
+            <div class="controls-panel">
+                <!-- Window Type -->
+                <div class="control-section">
+                    <h3 class="section-title">Window</h3>
+                    <div class="window-types">
+                        <button class="window-type-btn active" data-type="plain">
+                            <div class="window-preview plain">
+                                <div class="traffic-lights">
+                                    <span class="light red"></span>
+                                    <span class="light yellow"></span>
+                                    <span class="light green"></span>
+                                </div>
+                            </div>
+                            <span>Plain Window</span>
+                        </button>
+                        <button class="window-type-btn" data-type="browser">
+                            <div class="window-preview browser">
+                                <div class="traffic-lights">
+                                    <span class="light red"></span>
+                                    <span class="light yellow"></span>
+                                    <span class="light green"></span>
+                                </div>
+                                <div class="browser-bar"></div>
+                            </div>
+                            <span>Browser</span>
+                        </button>
+                    </div>
+                    <div class="window-styles">
+                        <button class="style-btn active" data-style="regular">
+                            <div class="style-preview regular">
+                                <div class="traffic-lights">
+                                    <span class="light red"></span>
+                                    <span class="light yellow"></span>
+                                    <span class="light green"></span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="style-label">Window Style</div>
+                                <div class="style-name">Regular</div>
+                            </div>
+                        </button>
+                        <button class="style-btn" data-style="minimal">
+                            <div class="style-preview minimal">
+                                <div class="traffic-lights-minimal">
+                                    <span class="light-minimal"></span>
+                                    <span class="light-minimal"></span>
+                                    <span class="light-minimal"></span>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="style-label">Window Style</div>
+                                <div class="style-name">Minimal</div>
+                            </div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Background -->
+                <div class="control-section">
+                    <h3 class="section-title">Background</h3>
+                    <div class="bg-options">
+                        <div class="bg-type-tabs">
+                            <button class="bg-tab active" data-bg-type="solid">Solid</button>
+                            <button class="bg-tab" data-bg-type="gradient">Gradient</button>
+                            <button class="bg-tab" data-bg-type="transparent">Transparent</button>
+                        </div>
+
+                        <!-- Solid Colors -->
+                        <div class="bg-content solid-colors active" id="solidColors">
+                            <div class="color-grid">
+                                <button class="color-swatch active" data-color="#2563eb" style="background: #2563eb;"></button>
+                                <button class="color-swatch" data-color="#7c3aed" style="background: #7c3aed;"></button>
+                                <button class="color-swatch" data-color="#db2777" style="background: #db2777;"></button>
+                                <button class="color-swatch" data-color="#dc2626" style="background: #dc2626;"></button>
+                                <button class="color-swatch" data-color="#ea580c" style="background: #ea580c;"></button>
+                                <button class="color-swatch" data-color="#16a34a" style="background: #16a34a;"></button>
+                                <button class="color-swatch" data-color="#0891b2" style="background: #0891b2;"></button>
+                                <button class="color-swatch" data-color="#475569" style="background: #475569;"></button>
+                            </div>
+                            <div class="custom-color">
+                                <label>Custom Color</label>
+                                <input type="color" id="customColor" value="#2563eb">
+                            </div>
+                        </div>
+
+                        <!-- Gradients -->
+                        <div class="bg-content gradients" id="gradients">
+                            <div class="gradient-grid">
+                                <button class="gradient-swatch" data-gradient="linear-gradient(135deg, #667eea 0%, #764ba2 100%)">
+                                    <div class="gradient-preview" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
+                                </button>
+                                <button class="gradient-swatch" data-gradient="linear-gradient(135deg, #f093fb 0%, #f5576c 100%)">
+                                    <div class="gradient-preview" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
+                                </button>
+                                <button class="gradient-swatch" data-gradient="linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)">
+                                    <div class="gradient-preview" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
+                                </button>
+                                <button class="gradient-swatch" data-gradient="linear-gradient(135deg, #43e97b 0%, #38f9d7 100%)">
+                                    <div class="gradient-preview" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+                                </button>
+                                <button class="gradient-swatch" data-gradient="linear-gradient(135deg, #fa709a 0%, #fee140 100%)">
+                                    <div class="gradient-preview" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);"></div>
+                                </button>
+                                <button class="gradient-swatch" data-gradient="linear-gradient(135deg, #30cfd0 0%, #330867 100%)">
+                                    <div class="gradient-preview" style="background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);"></div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Padding -->
+                <div class="control-section">
+                    <h3 class="section-title">Padding</h3>
+
+                    <div class="slider-control">
+                        <label>Vertical</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="paddingVertical" min="0" max="200" value="75" step="5">
+                            <span class="slider-value" id="paddingVerticalValue">75px</span>
+                        </div>
+                    </div>
+
+                    <div class="slider-control">
+                        <label>Horizontal</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="paddingHorizontal" min="0" max="200" value="100" step="5">
+                            <span class="slider-value" id="paddingHorizontalValue">100px</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shadow -->
+                <div class="control-section">
+                    <h3 class="section-title">Shadow</h3>
+                    <div class="slider-control">
+                        <label>Intensity</label>
+                        <div class="slider-wrapper">
+                            <input type="range" id="shadowIntensity" min="0" max="100" value="30" step="5">
+                            <span class="slider-value" id="shadowIntensityValue">30%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Download Button -->
+                <button class="download-btn" id="downloadBtn" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                    </svg>
+                    Download
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
